@@ -7,13 +7,11 @@ def get_player_pos() -> tuple[float, float, float]:
             a = (input("Enter new coordinates as floats in" +
                  "format 'x,y,z': ").split(','))
             if len(a) != 3:
-                raise ValueError('syntax')
-            return (float(a[0]), float(a[1]), float(a[2]))
-        except ValueError as e:
-            if 'syntax' in str(e):
                 print("Invalid syntax")
             else:
-                print(f"Error on parameter 'abc': {e}")
+                return (float(a[0]), float(a[1]), float(a[2]))
+        except ValueError as e:
+            print(f"Error on parameter 'abc': {e}")
 
 
 print("=== Game Coordinate System ===")
